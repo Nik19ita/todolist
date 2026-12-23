@@ -48,4 +48,18 @@ describe("Тесты приложения", () => {
     expect(getAllByTestId('item-paragraf')[0]).not.toHaveClass('completed')
     expect(getAllByTestId('item-paragraf')[1]).not.toHaveClass('completed')
   });
+
+  it("считает только оставшиеся задачи и очищает выполненные", () => {
+    const { getByTestId, getByText } = renderComponent();
+    fireEvent.change(getByTestId("input"), { target: { value: "Купить хлеб" } });
+    fireEvent.click(getByTestId("button-add"));
+    expect(getByText("1 item left")).toBeInTheDocument();
+
+    fireEvent.click(getByText("Купить хлеб"));
+    expect(getByText("0 items left")).toBeInTheDocument();
+    fireEvent.click(getByTestId("button-completed"));
+    expect(getByText("Купить хлеб")).toBeInTheDocument();
+    fireEvent.click(getByText("Clear completed"));
+    expect(getByTestId("list").childElementCount).toBe(0);
+  });
 });

@@ -23,21 +23,17 @@ const Todo = () => {
   };
 
   const toggleItem = (id: number) => {
-    const newList = [...list];
-    newList.forEach((el) => {
-      if (el.id === id) {
-        el.done = !el.done;
-      }
-    });
-    setList(newList);
+    setList((items) =>
+      items.map((item) =>
+        item.id === id ? { ...item, done: !item.done } : item
+      )
+    );
   };
 
-  const clickNavActive = (name: typeStateTodo) => {
-    setActiveNavButton(name);
-  };
+  const remaining = list.filter((item) => !item.done).length;
 
   const clearListCompleted = () => {
-    setList(list.filter((item) => item.done === false));
+    setList((items) => items.filter((item) => !item.done));
   };
 
   return (
@@ -49,26 +45,26 @@ const Todo = () => {
       />
 
       <div className={styles.bottom}>
-        <p>{`${list.length} items left`}</p>
+        <p>{`${remaining} ${remaining === 1 ? "item" : "items"} left`}</p>
 
         <div className={styles.buttons}>
           <Button
             name="all"
             active={activeNavButton}
-            onClick={() => clickNavActive("all")}
+            onClick={() => setActiveNavButton("all")}
             text="All"
           />
           <Button
             name="active"
             active={activeNavButton}
-            onClick={() => clickNavActive("active")}
+            onClick={() => setActiveNavButton("active")}
             text="Active"
           />
 
           <Button
             name="completed"
             active={activeNavButton}
-            onClick={() => clickNavActive("completed")}
+            onClick={() => setActiveNavButton("completed")}
             text="Completed"
           />
         </div>

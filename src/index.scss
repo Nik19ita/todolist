@@ -25,14 +25,24 @@
 body {
   font-family: "Vazirmath", sans-serif;
   background-color: #f4f5f9;
-  user-select: none
+  user-select: none;
 }
 
 #root {
-  width: 550px;
-  height: 500px;
-  margin: 100px auto;
+  width: 100%;
+  max-width: 550px;
+  min-height: 500px;
+  margin: clamp(0px, 30vh - 150px, 100px) auto;
   padding: 15px;
   background-color: rgba(128, 128, 128, 0.1);
   border-radius: 2px;
+}
+
+@media (max-width: 549px) {
+  #root {
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 12px 12px 36px;
+  }
 }

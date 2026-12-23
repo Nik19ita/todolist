@@ -2,7 +2,7 @@
   width: 100%;
   height: 250px;
   list-style-type: none;
-  overflow: scroll;
+  overflow-y: auto;
 }
 
 .item {
@@ -10,7 +10,13 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 55px;
+  min-height: 55px;
   padding: 10px;
   border-bottom: 2px solid rgba(128, 128, 128, 0.1);
+}
+
+@media (max-width: 549px) {
+  .list {
+    height: clamp(160px, 100dvh - 310px, 560px);
+  }
 }

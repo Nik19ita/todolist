@@ -1,9 +1,9 @@
 .h2 {
   text-align: center;
   font-weight: 100;
-  font-size: 100px;
-  line-height: 100px;
-  letter-spacing: -6px;
+  font-size: clamp(56px, 18vw, 100px);
+  line-height: 1;
+  letter-spacing: -0.06em;
   color: rgb(191, 72, 40);
   opacity: 0.15;
 }

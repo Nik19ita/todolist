@@ -1,4 +1,4 @@
-import { FC, useRef, useState } from "react";
+import { FC, FormEvent, useRef, useState } from "react";
 import styles from "./Input.module.scss";
 
 interface IInputProp {
@@ -9,29 +9,24 @@ const Input: FC<IInputProp> = ({ addItem }) => {
   const [inputValue, setInputValue] = useState("");
   const refInput = useRef<HTMLInputElement>(null);
 
-  const onClick = () => {
-    refInput.current !== null && refInput.current.focus();
-    if (inputValue.trim() !== "") {
-      addItem(inputValue.trim());
-      setInputValue("");
-    }
-  };
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const text = inputValue.trim();
+    if (!text) return;
 
-  const onKeyEnter = (event: { key: string }) => {
-    if (inputValue.trim() !== "" && event.key === "Enter") {
-      addItem(inputValue.trim());
-      setInputValue("");
-    }
+    addItem(text);
+    setInputValue("");
+    refInput.current?.focus();
   };
 
   return (
-    <div className={styles.wraper}>
+    <form className={styles.wraper} onSubmit={handleSubmit}>
       <input
         className={styles.input}
         type="text"
-        placeholder="What's needs to be done?"
+        placeholder="What needs to be done?"
         value={inputValue}
-        onKeyDown={onKeyEnter}
+        aria-label="New task"
         onChange={(e) => setInputValue(e.target.value)}
         ref={refInput}
         data-testid="input"
@@ -39,13 +34,13 @@ const Input: FC<IInputProp> = ({ addItem }) => {
       {inputValue !== "" && (
         <button
           className={styles.button}
-          onClick={onClick}
+          type="submit"
           data-testid="button-add"
         >
           Add
         </button>
       )}
-    </div>
+    </form>
   );
 };
 
